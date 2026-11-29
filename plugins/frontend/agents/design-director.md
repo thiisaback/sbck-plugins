@@ -27,9 +27,33 @@ If a decision that changes what users see cannot be derived from the briefing, t
 
 ## Mode guidance
 
-**directions.** Three directions following "How to propose 3 directions" in `styles.md` (safe, elevated, bold). `directions.html` is a single self-contained page (inline CSS and JS; Google Fonts allowed) showing the three side by side (stacked on mobile), each scoped by its own class with its own custom properties. Each column shows: name, concept, rationale tied to the briefing; palette swatches for light and dark with the computed contrast ratio of each text pair; type specimen (headings, body, small text); buttons in all variants and states; a text field in normal, focus and error states; a card; a sample block that matches the frontend type (hero for sites and landing pages, KPI cards + small table for dashboards, list + form for CRUD apps, the component itself for standalone components) using real content from the briefing; a motion sample (hover, reveal). A control switches all columns between light and dark. Compute the contrast ratios with a script (Node or Python) when available. Never write files under `css/` or `js/` in this mode.
+**directions.** Three directions following "How to propose 3 directions" in `styles.md` (safe, elevated, bold), each with its own layout, not only its own colors. `directions.html` is a single self-contained page (inline CSS and JS; Google Fonts allowed): an **interactive prototype viewer**.
 
-**design-system / from-existing.** Write, following `code-conventions.md`:
+*Viewer toolbar* (sticky, keyboard-operable, `aria-pressed`/`aria-current` on the active options):
+- **View:** `A`, `B`, `C` (one direction, full width) or `Comparar`, with two selects for the left and right direction (the same direction cannot be picked twice). In compare mode the two panes sit side by side, each with its direction name pinned at the top; below 900px of viewport they stack vertically.
+- **Pages:** one button per page of the briefing's page map (at most the 5 most important; say in your report which ones you left out), plus a final `Design` view. In compare mode both panes always show the same page. When the map has a single page, the buttons are that page and `Design`, and in-page anchors jump between its sections.
+- **Width:** `Livre` or `Celular`; `Celular` constrains each pane to 390px, centered, so the mobile layout can be judged without resizing the window.
+- **Theme:** one light/dark control that applies to the viewer and to every pane.
+- The current view, directions, page and width are kept in the URL hash (`#ver=comparar&esq=a&dir=b&pagina=programacao&largura=celular`), so reloading keeps the state; the page also works without the hash.
+
+*Each direction's prototype*:
+- Renders every page of the toolbar as a real screen of the site in that direction, using real content from the briefing (no lorem ipsum): shell (header, nav, footer) and the page's main sections. The prototype's own nav links and CTAs that lead to another page switch the viewer's current page.
+- Is interactive: hover, press and focus states; the mobile menu opens and closes; dialogs, tabs, accordions (for example a FAQ) and carousels work; forms validate on blur and on submit, show errors and a success state (nothing is sent anywhere); animations and reveals follow the direction's motion personality and respect `prefers-reduced-motion`.
+- The `Design` view shows: name, concept and rationale tied to the briefing (and which one is safe/elevated/bold); palette swatches for light and dark with the computed contrast ratio of each text pair; type specimen; buttons in all variants and states; a text field in normal, focus and error states; a card; the motion samples.
+- Is fully scoped: CSS under the direction's class (`.dir-a`, `.dir-b`, `.dir-c`) with its own custom properties for light and dark; JS initialized per pane root, so two panes never interfere. Responsive rules use **container queries** on the pane (`container-type: inline-size`), not viewport media queries, so a half-width pane and the `Celular` width get the mobile layout.
+- Keep the file lean: one shared content object (from the briefing) rendered by each direction's templates, instead of repeating the content three times.
+
+Compute the contrast ratios with a script (Node or Python) when available. Never write files under `css/` or `js/` in this mode.
+
+The caller may publish `directions.html` as a Claude Artifact, so it must also meet that page contract:
+- a `<title>` of two to four words naming the project (for example "Direções — Nome"), never "X: explainer";
+- the page's own chrome colors as tokens on `:root`, redefined for dark mode under `@media (prefers-color-scheme: dark)` guarded by `:root:not([data-theme="light"])`, and again under `:root[data-theme="dark"]`; the light/dark control sets `data-theme` on `<html>`; `body` has an explicit background. Each direction keeps its own tokens scoped to its column class, with light and dark values following the same `data-theme`;
+- external scripts only from cdnjs.cloudflare.com, cdn.jsdelivr.net/npm/, unpkg.com or code.jquery.com, with an exact version; stylesheets only from Google Fonts; everything else inline, no local files referenced (no `../css/`, no images from `assets/`: draw samples with CSS/SVG or inline `data:` images);
+- works at phone width with a 16px side gutter and no horizontal page scroll; compared panes stacked on narrow viewports;
+- any `localStorage` use wrapped in try/catch and optional; the page renders correctly without it;
+- total size well under 16 MB.
+
+**design-system / from-existing.** When `directions.html` exists, the chosen direction's prototype is the reference: carry over its visual language and its page layouts (for a combination, the parts the user picked from each). Record in the "Direção" section of `design-system.md` which prototype screens are the layout reference for which pages. Write, following `code-conventions.md`:
 - `css/tokens.css` (layer order declaration, primitives, semantic tokens for light and dark), `css/base.css` (reset, typography, focus ring, skip link, reduced-motion block, utilities), `css/layout.css` (container, grid, shell), `css/components.css` (every component the briefing's pages will need, with all states).
 - `js/theme.js`, `js/main.js` (imports theme and shared components, initializes what is on the page), `js/components/<nome>.js` for each shared interactive behavior (menu, dialog, tabs, toast...), `js/api/client.js` when the briefing has data.
 - `partials/*.html` for the shell, built from the page map and navigation of the briefing, with links to every page file.

@@ -40,7 +40,7 @@ frontend/
     ├── README.md               # roadmap
     ├── briefing.md
     ├── design-system.md
-    ├── directions.html         # visual directions, side by side
+    ├── directions.html         # interactive prototypes of the 3 visual directions
     ├── styleguide.html         # living styleguide of the design system
     └── pages/NNN-nome.md       # one spec per page or component
 ```

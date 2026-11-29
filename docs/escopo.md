@@ -124,7 +124,7 @@ Gera frontends profissionais e dinâmicos (landing pages e sites, dashboards, ap
 - **Stack do código gerado:** HTML, CSS e JavaScript vanilla, sem build, com módulos ES. Bibliotecas de terceiros só de uma lista aprovada (GSAP, Chart.js, DOMPurify, Leaflet, SortableJS e Google Fonts), via CDN e com versão exata. Ícones Lucide copiados como SVG inline. Frameworks de UI e de CSS (React, Vue, Alpine, Bootstrap, Tailwind) e jQuery são proibidos.
 - **Execução:** servidor estático local (`npx serve frontend`, `python -m http.server` ou Live Server). Abrir o HTML com duplo clique (`file://`) não é suportado.
 - **Dinâmico** significa interações e animações, e tema claro/escuro. Os dados vêm de uma API real quando houver, por uma camada de fetch com mocks como fallback.
-- **Identidade visual:** vem de uma entrevista de marca, de referências (URLs e imagens) ou de um design system existente. Sem design system existente, o plugin gera 3 direções (segura, elevada, ousada) numa página comparativa, e o usuário escolhe ou combina.
+- **Identidade visual:** vem de uma entrevista de marca, de referências (URLs e imagens) ou de um design system existente. Sem design system existente, o plugin gera 3 direções (segura, elevada, ousada) como protótipos interativos e navegáveis num visualizador. Ele tem botões para trocar entre as páginas do site, um modo `Comparar` que põe 2 direções lado a lado (empilhadas no celular), uma largura `Celular` e a troca de tema. O usuário escolhe ou combina, e o protótipo escolhido vira a referência de layout para o `/frontend:build`. A página é publicada como Artifact do Claude (privado, com link) quando a sessão tem a ferramenta de artefatos. Sem ela, é aberta localmente pelo servidor estático. Por isso o `directions.html` é autocontido e segue o contrato de página de artefato.
 - **UX:** heurísticas de Nielsen, fluxos e arquitetura de informação, hierarquia e conteúdo, responsividade mobile-first, e os estados carregando/vazio/erro/sucesso obrigatórios.
 - **Acessibilidade:** WCAG 2.2 AA, como regra de geração e como verificação.
 - **Conhecimento de design:** referências próprias do plugin (estilos, cores, tipografia, layout, motion, componentes, UX, acessibilidade, performance/SEO, bibliotecas), na skill `frontend-guidelines`, sem depender de skills de terceiros.
@@ -137,7 +137,7 @@ Gera frontends profissionais e dinâmicos (landing pages e sites, dashboards, ap
 | Command | Cobre | Gate |
 |---|---|---|
 | `/frontend:brief` | Entrevista de produto, público, mapa de páginas, fluxos, conteúdo, marca, dados → `briefing.md` e roadmap | Briefing |
-| `/frontend:design` | 3 direções em `directions.html` → escolha → design system, arquivos compartilhados e `styleguide.html` | Escolha da direção e design system |
+| `/frontend:design` | 3 direções em `directions.html`, publicadas como Artifact ou abertas localmente → escolha → design system, arquivos compartilhados e `styleguide.html` | Escolha da direção e design system |
 | `/frontend:build` | Entrevista e spec de cada página → extensão do design system se preciso → geração paralela | Specs das páginas e páginas geradas |
 | `/frontend:review` | Ferramentas opcionais + `code-reviewer`, `ux-reviewer` e `a11y-reviewer` em paralelo → correções até não restar `bloqueante`/`alta` (máximo de 3 rodadas) | — |
 | `/frontend:accept` | Validação no navegador. Ajustes pequenos são feitos na hora; ajustes grandes geram a pergunta: alterar agora ou deixar para depois. Itens aceitos ficam `concluída` | Aceite |

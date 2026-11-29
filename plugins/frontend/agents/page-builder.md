@@ -19,7 +19,7 @@ First read the `frontend-workflow` skill rules and, from the `frontend-guideline
 
 ## Procedure
 
-1. Read the spec, the briefing, the design system and the shared files you will use (`css/tokens.css`, `css/components.css`, `js/main.js`, `js/components/`, `js/api/client.js`, `partials/`). Read the styleguide markup of the components you reuse and copy their markup patterns exactly.
+1. Read the spec, the briefing, the design system and the shared files you will use (`css/tokens.css`, `css/components.css`, `js/main.js`, `js/components/`, `js/api/client.js`, `partials/`). Read the styleguide markup of the components you reuse and copy their markup patterns exactly. When `design-system.md` names a prototype screen in `frontend/docs/directions.html` as the layout reference for your page, follow that layout (structure, composition, rhythm), rebuilt with the real design system; the spec wins where they differ.
 2. Build the item:
    - HTML following the conventions (head, theme bootstrap, landmarks, skip link), partials copied **verbatim** between their markers, with `aria-current="page"` set on this page's nav link; `<body class="page-<nome>">`.
    - Every section, content, interaction, state, form rule, responsive behavior and SEO tag from the spec. Use only design-system tokens and components; page CSS only in `css/pages/<nome>.css`, scoped under `.page-<nome>`.
