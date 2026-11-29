@@ -12,9 +12,10 @@ Escopo do projeto sbck-plugins.
 
 ### Roadmap de plugins
 
-1. **`sdd`** — spec-driven development (v1, foco atual).
-2. Dados, relatórios e ETL.
-3. Reuniões, comunicação e base de conhecimento.
+1. **`sdd`** — spec-driven development (v1).
+2. **`frontend`** — geração de frontends em HTML, CSS e JavaScript com boas práticas de UX e acessibilidade (v1, foco atual).
+3. Dados, relatórios e ETL.
+4. Reuniões, comunicação e base de conhecimento.
 
 ## Plugin `sdd` (v1)
 
@@ -110,6 +111,75 @@ Modelo e esforço ficam no frontmatter de cada agent. Os valores dos revisores f
 - Commits de merge das branches `sdd/` (tasks, correções e ajustes) não contam na regra de um commit por task; os de task levam `Task: NNN-TXX`.
 - Se `.sdd/spec.md` já existir, `/sdd:init` oferece revisar em vez de sobrescrever.
 
-## Fora da v1
+### Fora da v1
 
 Hooks, MCP servers, abertura automática de PR.
+
+## Plugin `frontend` (v1)
+
+Gera frontends profissionais e dinâmicos (landing pages e sites, dashboards, apps CRUD e componentes avulsos) e cuida das boas práticas de UX e acessibilidade. Funciona sozinho; se o projeto tiver `.sdd/`, usa a spec global e as features como fonte.
+
+### Decisões
+
+- **Stack do código gerado:** HTML, CSS e JavaScript vanilla, sem build, com módulos ES. Bibliotecas de terceiros só de uma lista aprovada (GSAP, Chart.js, DOMPurify, Leaflet, SortableJS e Google Fonts), via CDN e com versão exata. Ícones Lucide copiados como SVG inline. Frameworks de UI e de CSS (React, Vue, Alpine, Bootstrap, Tailwind) e jQuery são proibidos.
+- **Execução:** servidor estático local (`npx serve frontend`, `python -m http.server` ou Live Server). Abrir o HTML com duplo clique (`file://`) não é suportado.
+- **Dinâmico** significa interações e animações, e tema claro/escuro. Os dados vêm de uma API real quando houver, por uma camada de fetch com mocks como fallback.
+- **Identidade visual:** vem de uma entrevista de marca, de referências (URLs e imagens) ou de um design system existente. Sem design system existente, o plugin gera 3 direções (segura, elevada, ousada) numa página comparativa, e o usuário escolhe ou combina.
+- **UX:** heurísticas de Nielsen, fluxos e arquitetura de informação, hierarquia e conteúdo, responsividade mobile-first, e os estados carregando/vazio/erro/sucesso obrigatórios.
+- **Acessibilidade:** WCAG 2.2 AA, como regra de geração e como verificação.
+- **Conhecimento de design:** referências próprias do plugin (estilos, cores, tipografia, layout, motion, componentes, UX, acessibilidade, performance/SEO, bibliotecas), na skill `frontend-guidelines`, sem depender de skills de terceiros.
+- **Verificação:** os agentes revisores sempre rodam, lendo o código. `html-validate` e Lighthouse são reforço opcional, via `npx` e com autorização do usuário, quando há Node (e, para o Lighthouse, Chrome). O relatório indica a origem de cada achado (`ferramenta:<nome>` ou `estática`).
+- **Paralelismo:** um agente por página, sem git worktrees. Cada página só altera os arquivos que a spec declara. Os arquivos compartilhados (tokens, CSS base, componentes, partials, cliente de API) pertencem ao `design-director` e nunca são alterados enquanto os geradores de página rodam.
+- **Shell:** header, nav, footer e sidebar são partials HTML canônicos, copiados literalmente em cada página entre marcadores `<!-- partial:nome -->`. Assim o conteúdo fica no HTML (melhor para SEO e sem flash), sem precisar de build.
+
+### Fluxo
+
+| Command | Cobre | Gate |
+|---|---|---|
+| `/frontend:brief` | Entrevista de produto, público, mapa de páginas, fluxos, conteúdo, marca, dados → `briefing.md` e roadmap | Briefing |
+| `/frontend:design` | 3 direções em `directions.html` → escolha → design system, arquivos compartilhados e `styleguide.html` | Escolha da direção e design system |
+| `/frontend:build` | Entrevista e spec de cada página → extensão do design system se preciso → geração paralela | Specs das páginas e páginas geradas |
+| `/frontend:review` | Ferramentas opcionais + `code-reviewer`, `ux-reviewer` e `a11y-reviewer` em paralelo → correções até não restar `bloqueante`/`alta` (máximo de 3 rodadas) | — |
+| `/frontend:accept` | Validação no navegador. Ajustes pequenos são feitos na hora; ajustes grandes geram a pergunta: alterar agora ou deixar para depois. Itens aceitos ficam `concluída` | Aceite |
+
+### Subagents
+
+| Agent | Papel | Modelo | Esforço |
+|---|---|---|---|
+| `brief-writer` | Escreve o briefing e as specs de página (as entrevistas ficam nos commands). Pergunta em vez de carregar dúvidas | `opus` | `high` |
+| `design-director` | Direções visuais, design system, arquivos compartilhados, styleguide e correções compartilhadas | `opus` | `high` |
+| `page-builder` | Gera uma página ou componente, só nos arquivos declarados | `sonnet` | `high` |
+| `code-reviewer` | HTML, CSS, JS, segurança, performance e SEO | `sonnet` | `medium` |
+| `ux-reviewer` | Conformidade com as specs, fluxos, heurísticas, estados, conteúdo e responsividade | `opus` | `high` |
+| `a11y-reviewer` | WCAG 2.2 AA, com cálculo de contraste nos dois temas | `sonnet` | `high` |
+
+Os valores de modelo e esforço ainda não foram medidos num projeto de teste.
+
+### Estrutura no projeto que usa o plugin
+
+```
+frontend/
+├── index.html, <nome>.html, components/<nome>.html
+├── partials/                      # shell canônico
+├── css/{tokens,base,layout,components}.css, css/pages/<nome>.css
+├── js/{main,theme}.js, js/components/, js/api/, js/pages/<nome>.js
+├── data/mocks/, assets/
+└── docs/                          # documentos de trabalho, não vão para produção
+    ├── README.md                  # roadmap: nº | item | tipo | resumo | status
+    ├── briefing.md
+    ├── design-system.md
+    ├── directions.html
+    ├── styleguide.html
+    └── pages/NNN-nome.md          # spec de cada página ou componente
+```
+
+### Padrões assumidos
+
+- Numeração de 3 dígitos compartilhada por páginas e componentes, nunca reutilizada. Status do roadmap: `pendente` e `concluída`. Status dos documentos: `rascunho` e `aprovado`.
+- Idioma da interface definido no briefing, com pt-BR como padrão.
+- Commits só com autorização do usuário: um por página ou componente, com staging apenas dos arquivos dela, seguindo as mesmas regras de commit do `sdd` (semânticos em pt-BR, sem `Co-Authored-By` e sem menção ao Claude).
+- O plugin `frontend` nunca altera `.sdd/`.
+
+### Fora da v1
+
+Screenshots e revisão visual automatizada no navegador (Playwright), hooks, MCP servers, deploy, abertura automática de PR.
