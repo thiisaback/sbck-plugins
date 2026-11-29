@@ -103,7 +103,8 @@ Modelo e esforço ficam no frontmatter de cada agent. Os valores dos revisores f
 
 - Numeração de features sequencial com três dígitos, nunca reutilizada.
 - Status do roadmap: apenas `pendente` e `concluída`.
-- Status das tasks: `[ ] pendente`, `[x] concluída` e `[!] bloqueada` (com linha `Bloqueio`).
+- Tasks em formato de tabela (ID, título, status, onda, dependências, cobertura, arquivos), com uma seção de detalhamento por task para descrição e conclusão.
+- Status das tasks: `[ ] pendente`, `[x] concluída` e `[!] bloqueada` (com linha `Bloqueio` no detalhamento da task).
 - O plano lista os pré-requisitos de ambiente (ferramentas e comando de verificação) e o `/sdd:implement` os confere antes da onda 0.
 - Decisões sobre comportamento observável que a spec não define viram pergunta (`[spec]`) e, se mudarem a spec, ela volta ao gate. O plano só decide escolhas técnicas sem efeito observável.
 - Commits de merge das branches `sdd/` (tasks, correções e ajustes) não contam na regra de um commit por task; os de task levam `Task: NNN-TXX`.
