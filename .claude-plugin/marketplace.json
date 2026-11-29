@@ -1,0 +1,20 @@
+{
+  "name": "sbck-plugins",
+  "owner": {
+    "name": "SBCK"
+  },
+  "metadata": {
+    "description": "Claude Code plugins marketplace for development and data",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "sdd",
+      "source": "./plugins/sdd",
+      "description": "Spec-driven development workflow: interviews, specs, parallel plans and tasks, multi-agent implementation, verification and archiving.",
+      "version": "0.3.0",
+      "category": "workflow",
+      "keywords": ["sdd", "spec-driven", "workflow", "agents"]
+    }
+  ]
+}
