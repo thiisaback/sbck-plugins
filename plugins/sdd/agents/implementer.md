@@ -27,7 +27,7 @@ The caller gives you the feature folder (`.sdd/features/NNN-nome/`) and a task i
 
 ## Report (pt-BR)
 
-- Task id and result: `concluída` or `bloqueada` (with the reason).
+- Task id and result: `concluído` or `bloqueado` (with the reason).
 - The branch name and commit hash of your worktree.
 - Files changed, tests run and their result.
 - Anything the orchestrator must know (contracts you needed to change, assumptions, follow-ups).

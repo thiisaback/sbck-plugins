@@ -44,9 +44,21 @@ Every spec, plan and tasks document starts with a header line `**Status:** rascu
 
 ## Human gates
 
-- Never advance past a gate without explicit approval. Present a short summary of the document plus its path, then ask with AskUserQuestion (approve / request adjustments).
-- On adjustments: collect the feedback, send it to the writer agent that produced the document (`spec-writer` for specs, `plan-writer` for plan and tasks), show the result, ask again. Repeat until approved.
+- Never advance past a gate without explicit approval. A gate is a **plain chat message, not a question dialog**: do not use AskUserQuestion for it. Tell the user in the chat that the document (spec, plan or tasks) was created, give a short summary and its path, ask them to review it, and ask them to reply saying whether they approve or which adjustments are needed. When this is a git repository, add that they may say in the same reply whether to commit the document(s); a bare approval means "do not commit". Then end your turn and wait for the reply; do not continue until it arrives.
+- On adjustments: collect the feedback, send it to the writer agent that produced the document (`spec-writer` for specs, `plan-writer` for plan and tasks), say what changed, and send the gate message again. Repeat until approved.
 - Never skip a gate because the user "probably" agrees.
+
+## Chaining commands
+
+The user approves at gates; they should not have to type the next command. When a command finishes and its outcome allows moving on, it invokes the next command itself through the Skill tool (`sdd:<command>`, with the feature number as args). The chain is `init` → `feature` → `plan` → `implement` → `verify` → `accept`.
+
+- Chain only after the gate was approved explicitly (or, for `implement` and `verify`, when the outcome is clean: all tasks `concluído`, no open `bloqueante`/`alta` finding). Otherwise report what is missing and stop.
+- Chaining never skips a gate, a precondition or a question of the next command: it only removes the manual typing. Every command can still be run on its own, because all state lives in `.sdd/` and in git.
+- `accept` ends the chain: it asks what to do with the branch and does nothing without an answer.
+
+## Task status
+
+Task statuses are exactly `pendente`, `concluído` and `bloqueado`, shown in the Status column of the "Tasks" table and in the `Status` row of each task's table under "Detalhamento" (both updated together).
 
 ## Interviews
 

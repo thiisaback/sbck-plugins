@@ -104,8 +104,12 @@ Modelo e esforço ficam no frontmatter de cada agent. Os valores dos revisores f
 
 - Numeração de features sequencial com três dígitos, nunca reutilizada.
 - Status do roadmap: apenas `pendente` e `concluída`.
-- Tasks em formato de tabela (ID, título, status, onda, dependências, cobertura, arquivos), com uma seção de detalhamento por task para descrição e conclusão.
-- Status das tasks: `[ ] pendente`, `[x] concluída` e `[!] bloqueada` (com linha `Bloqueio` no detalhamento da task).
+- Tasks em formato de tabela (ID, título, status, onda, dependências, cobertura, arquivos), com uma tabela de detalhamento por task (status, descrição e conclusão).
+- Status das tasks: `pendente`, `concluído` e `bloqueado`, atualizados juntos na tabela geral e na tabela de detalhamento da task (a task bloqueada ganha uma linha `Bloqueio`).
+- Encadeamento: depois de cada gate aprovado (e, no `implement` e no `verify`, quando o resultado está limpo), o command aciona o próximo pelo Skill tool, sem o usuário digitar. A cadeia é `init` → `feature` → `plan` → `implement` → `verify` → `accept`. Os gates de spec, plano e tasks são mensagens no chat (o command avisa que o documento foi criado e pede a revisão), não janelas de opções; a resposta do usuário pode incluir se deve commitar.
+- O `accept` abre com um resumo curto do que foi desenvolvido e, quando a feature é executável, oferece rodá-la localmente antes da validação.
+- Ajustes no `accept` são tratados em lote e por tamanho: triviais o próprio orquestrador faz direto na branch da feature (sem agente, worktree nem branch); pequenos vão para `implementer` em paralelo quando os arquivos são disjuntos; grandes são perguntados juntos. Re-verificação por escopo: só os testes dos arquivos alterados a cada lote, suíte completa e `docs-reviewer` uma vez antes de arquivar, e, nos ajustes grandes, só os verificadores que o delta exige.
+- `/sdd:feature` aceita `[NNN-]nome` como sugestão provisória; número e nome são confirmados depois da entrevista e só então a pasta e a linha do roadmap são criadas.
 - O plano lista os pré-requisitos de ambiente (ferramentas e comando de verificação) e o `/sdd:implement` os confere antes da onda 0.
 - Decisões sobre comportamento observável que a spec não define viram pergunta (`[spec]`) e, se mudarem a spec, ela volta ao gate. O plano só decide escolhas técnicas sem efeito observável.
 - Commits de merge das branches `sdd/` (tasks, correções e ajustes) não contam na regra de um commit por task; os de task levam `Task: NNN-TXX`.
