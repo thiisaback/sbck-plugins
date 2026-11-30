@@ -44,7 +44,8 @@ Every spec, plan and tasks document starts with a header line `**Status:** rascu
 
 ## Human gates
 
-- Never advance past a gate without explicit approval. A gate is a **plain chat message, not a question dialog**: do not use AskUserQuestion for it. Tell the user in the chat that the document (spec, plan or tasks) was created, give a short summary and its path, ask them to review it, and ask them to reply saying whether they approve or which adjustments are needed. When this is a git repository, add that they may say in the same reply whether to commit the document(s); a bare approval means "do not commit". Then end your turn and wait for the reply; do not continue until it arrives.
+- Never advance past a gate without explicit approval. A gate is a **plain chat message, not a question dialog**: do not use AskUserQuestion for it. Tell the user in the chat that the document (spec, plan or tasks) was created, give a short summary and its path, ask them to review it, and ask them to reply saying whether they approve or which adjustments are needed. Then end your turn and wait for the reply; do not continue until it arrives.
+- **Approval commits.** In a git repository, every approval at a gate is followed immediately by a commit of the approved document(s) and of the roadmap/status changes that go with them, without asking: the approval is the authorization. The message is `docs(sdd): ...` as specified by each command, following the commit rules. Outside a git repository, skip it. Approval of a revision (a document set back to `rascunho` and approved again) is committed the same way.
 - On adjustments: collect the feedback, send it to the writer agent that produced the document (`spec-writer` for specs, `plan-writer` for plan and tasks), say what changed, and send the gate message again. Repeat until approved.
 - Never skip a gate because the user "probably" agrees.
 

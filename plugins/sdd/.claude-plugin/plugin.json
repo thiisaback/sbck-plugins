@@ -1,6 +1,6 @@
 {
   "name": "sdd",
-  "version": "0.6.0",
+  "version": "0.8.1",
   "description": "Spec-driven development workflow: interviews, specs, parallel plans and tasks, multi-agent implementation, verification and archiving.",
   "author": {
     "name": "SBCK"
